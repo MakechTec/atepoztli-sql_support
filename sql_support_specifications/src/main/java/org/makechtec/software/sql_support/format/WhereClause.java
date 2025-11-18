@@ -1,7 +1,5 @@
 package org.makechtec.software.sql_support.format;
 
-import org.jetbrains.annotations.NotNull;
-
 public record WhereClause(
         int position,
         WhereClauseType type,
@@ -11,13 +9,13 @@ public record WhereClause(
 ) implements Comparable<WhereClause> {
     
     @Override
-    public @NotNull String toString() {
+    public String toString() {
         return String.format("%s %s %s", key, operator, value);
     }
 
 
     @Override
-    public int compareTo(@NotNull WhereClause o) {
+    public int compareTo( WhereClause o) {
         return Integer.compare(position, o.position);
     }
     
