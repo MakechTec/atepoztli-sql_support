@@ -1,7 +1,7 @@
 package org.makechtec.software.sql_support_testing.connection_pool;
 
 import org.junit.jupiter.api.Test;
-import org.makechtec.software.sql_support.connection_pool.WithPoolEngine;
+import org.makechtec.software.sql_support.WithPoolEngine;
 import org.makechtec.software.sql_support.query_process.statement.ParamType;
 import org.mockito.Mockito;
 
