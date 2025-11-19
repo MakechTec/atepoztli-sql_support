@@ -17,6 +17,7 @@ public class ConnectionPoolMock extends ConnectionPool {
     private Exception exceptionToForce;
     private ResultSet resultSetMock;
     private PooledConnection pooledConnection;
+    private Connection nativeConnection;
 
     public ConnectionPoolMock() {
         super(1, () -> mock(PooledConnection.class));
@@ -35,28 +36,6 @@ public class ConnectionPoolMock extends ConnectionPool {
     }
 
     private PooledConnection createPooledConnection() throws SQLException {
-        doNothing().when(resultSetMock).close();
-
-        var preparedStatement = createPreparedStatement();
-
-        when(preparedStatement.getResultSet())
-                .thenReturn(resultSetMock);
-
-        var nativeConnection = mock(Connection.class);
-
-        when(nativeConnection.prepareStatement(any()))
-                .thenReturn(preparedStatement);
-
-        when(nativeConnection.prepareStatement(anyString(), anyInt()))
-                .thenReturn(preparedStatement);
-
-        var statement = createStatement();
-
-        when(statement.getResultSet())
-                .thenReturn(resultSetMock);
-
-        when(nativeConnection.createStatement())
-                .thenReturn(statement);
 
         var pooledConnection = mock(PooledConnection.class);
 
@@ -69,7 +48,33 @@ public class ConnectionPoolMock extends ConnectionPool {
         return pooledConnection;
     }
 
-    private PreparedStatement createPreparedStatement() throws SQLException {
+    public void initializeDefaultMockNativeConnection() throws SQLException {
+        doNothing().when(resultSetMock).close();
+
+        var preparedStatement = createDefaultPreparedStatement();
+
+        when(preparedStatement.getResultSet())
+                .thenReturn(resultSetMock);
+        
+        var nativeConnection = mock(Connection.class);
+
+        when(nativeConnection.prepareStatement(any()))
+                .thenReturn(preparedStatement);
+
+        when(nativeConnection.prepareStatement(anyString(), anyInt()))
+                .thenReturn(preparedStatement);
+
+        var statement = createDefaultStatement();
+
+        when(statement.getResultSet())
+                .thenReturn(resultSetMock);
+
+        when(nativeConnection.createStatement())
+                .thenReturn(statement);
+        
+    }
+
+    private PreparedStatement createDefaultPreparedStatement() throws SQLException {
         var preparedStatement = mock(PreparedStatement.class);
 
         when(preparedStatement.execute(anyString())).thenReturn(true);
@@ -83,7 +88,7 @@ public class ConnectionPoolMock extends ConnectionPool {
         return preparedStatement;
     }
 
-    private Statement createStatement() throws SQLException {
+    private Statement createDefaultStatement() throws SQLException {
         var preparedStatement = mock(Statement.class);
 
         when(preparedStatement.execute(anyString())).thenReturn(true);
