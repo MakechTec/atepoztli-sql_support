@@ -11,7 +11,7 @@ plugins {
     `maven-publish`
 }
 
-version = "1.0.2-BETA"
+version = "1.0.3-BETA"
 
 repositories {
     // Use Maven Central for resolving dependencies.

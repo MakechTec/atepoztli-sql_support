@@ -56,7 +56,7 @@ public class ConnectionPoolMock extends ConnectionPool {
         when(preparedStatement.getResultSet())
                 .thenReturn(resultSetMock);
         
-        var nativeConnection = mock(Connection.class);
+        nativeConnection = mock(Connection.class);
 
         when(nativeConnection.prepareStatement(any()))
                 .thenReturn(preparedStatement);
@@ -131,4 +131,11 @@ public class ConnectionPoolMock extends ConnectionPool {
         this.exceptionToForce = exceptionToForce;
     }
 
+    public Connection getNativeConnection() {
+        return nativeConnection;
+    }
+
+    public void setNativeConnection(Connection nativeConnection) {
+        this.nativeConnection = nativeConnection;
+    }
 }

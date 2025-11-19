@@ -27,6 +27,8 @@ class ConnectionPoolMockTest {
         
         connectionPoolMock.setResultSetMock(resultSetMock);
         
+        connectionPoolMock.initializeDefaultMockNativeConnection();
+        
         var result = new WithPoolEngine<String>(connectionPoolMock)
                 .run(resultSet -> {
                     resultSet.next();
@@ -49,6 +51,8 @@ class ConnectionPoolMockTest {
                 .thenReturn("hello world");
 
         connectionPoolMock.setResultSetMock(resultSetMock);
+        
+        connectionPoolMock.initializeDefaultMockNativeConnection();
 
         var result = new WithPoolEngine<String>(connectionPoolMock)
                 .isPrepared()
@@ -73,6 +77,8 @@ class ConnectionPoolMockTest {
                 .thenReturn("hello world");
 
         connectionPoolMock.setResultSetMock(resultSetMock);
+        
+        connectionPoolMock.initializeDefaultMockNativeConnection();
 
         var result = new WithPoolEngine<String>(connectionPoolMock)
                 .isPrepared()
@@ -98,6 +104,8 @@ class ConnectionPoolMockTest {
                 .thenReturn("hello world");
 
         connectionPoolMock.setResultSetMock(resultSetMock);
+        
+        connectionPoolMock.initializeDefaultMockNativeConnection();
 
         var result = new WithPoolEngine<String>(connectionPoolMock)
                 .isPrepared()
