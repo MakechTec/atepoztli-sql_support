@@ -50,7 +50,7 @@ publishing {
         maven (MavenPublication){
             groupId = 'org.makechtec.software'
             artifactId = 'sql_support_aurora_dsql'
-            version = '1.0.1-RELEASE'
+            version = '1.0.2-RELEASE'
 
             from components.java
         }
