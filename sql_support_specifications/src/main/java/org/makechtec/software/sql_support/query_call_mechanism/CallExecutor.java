@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Types;
 import java.util.logging.Logger;
 
 public class CallExecutor<P> {
@@ -37,6 +38,7 @@ public class CallExecutor<P> {
                     case TYPE_BINARY_SINGLE -> statement.setByte(param.position(), (byte) param.value());
                     case TYPE_BOOLEAN -> statement.setBoolean(param.position(), (boolean) param.value());
                     case TYPE_TIMESTAMP -> statement.setTimestamp(param.position(), (java.sql.Timestamp) param.value());
+                    case TYPE_UUID -> statement.setObject(param.position(), param.value(), Types.OTHER);
                 }
             } catch (SQLException e) {
                 LOG.warning(e.getMessage());

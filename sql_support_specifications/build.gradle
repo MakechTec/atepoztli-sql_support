@@ -46,7 +46,7 @@ publishing {
         maven (MavenPublication){
             groupId = 'org.makechtec.software'
             artifactId = 'sql_support_specifications'
-            version = '3.0.6-BETA'
+            version = '3.0.8-BETA'
 
             from components.java
         }

@@ -11,6 +11,7 @@ public enum ParamType {
     TYPE_BINARY_STRING,
     TYPE_BINARY_SINGLE,
     TYPE_BOOLEAN,
-    TYPE_TIMESTAMP
+    TYPE_TIMESTAMP,
+    TYPE_UUID
 
 }

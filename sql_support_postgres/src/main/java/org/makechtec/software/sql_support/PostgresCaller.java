@@ -1,14 +1,17 @@
 package org.makechtec.software.sql_support;
 
+import com.google.common.reflect.TypeToken;
 import org.makechtec.software.sql_support.ConnectionInformation;
 import org.makechtec.software.sql_support.query_call_mechanism.ProducerByCall;
 import org.makechtec.software.sql_support.query_process.statement.QueryParam;
 import org.makechtec.software.sql_support.query_process.statement.StatementInformation;
 
+import java.lang.reflect.Type;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.logging.Logger;
 
 public class PostgresCaller<T> {
@@ -150,6 +153,7 @@ public class PostgresCaller<T> {
                     case TYPE_BINARY_SINGLE -> statement.setByte(param.position(), (byte) param.value());
                     case TYPE_BOOLEAN -> statement.setBoolean(param.position(), (boolean) param.value());
                     case TYPE_TIMESTAMP -> statement.setTimestamp(param.position(), (java.sql.Timestamp) param.value());
+                    case TYPE_UUID -> statement.setObject(param.position(), param.value(), Types.OTHER);
                 }
             }
 
