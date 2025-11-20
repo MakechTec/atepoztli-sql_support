@@ -17,14 +17,18 @@ public class AuroraPostgresPooledConnectionCreator implements PooledConnectionCr
     
     @Override
     public PooledConnection create() throws SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
-        Properties props = new Properties();
-        props.setProperty("user", user);
+        Class.forName("software.amazon.dsql.jdbc.DSQLConnector");
 
+        String url = "jdbc:aws-dsql:postgresql://" + endpoint + "/postgres?user=" + user;
 
-        String url = "jdbc:aws-dsql:postgresql://" + endpoint;
+        var additionalProperties = new Properties();
 
-        var nativeConnection = DriverManager.getConnection(url, props);
-        
+        additionalProperties.setProperty("sslmode", "verify-full");
+        additionalProperties.setProperty("sslfactory", "org.postgresql.ssl.DefaultJavaSSLFactory");
+        additionalProperties.setProperty("sslNegotiation", "direct");
+
+        var nativeConnection = DriverManager.getConnection(url, additionalProperties);
+
         return new AuroraPostgresPooledConnection(nativeConnection);
     }
     
