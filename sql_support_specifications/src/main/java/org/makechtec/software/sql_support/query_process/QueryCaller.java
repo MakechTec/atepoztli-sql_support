@@ -91,6 +91,7 @@ public class QueryCaller {
                     case TYPE_BINARY_STRING -> statement.setBytes(param.position(), (byte[]) param.value());
                     case TYPE_BINARY_SINGLE -> statement.setByte(param.position(), (byte) param.value());
                     case TYPE_BOOLEAN -> statement.setBoolean(param.position(), (boolean) param.value());
+                    case TYPE_TIMESTAMP -> statement.setTimestamp(param.position(), (java.sql.Timestamp) param.value());
                 }
             } catch (SQLException e) {
                 e.printStackTrace();
