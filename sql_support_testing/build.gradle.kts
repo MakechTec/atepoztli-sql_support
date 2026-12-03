@@ -11,7 +11,6 @@ plugins {
     `maven-publish`
 }
 
-version = "1.0.3-BETA"
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -54,7 +53,7 @@ publishing {
         create<MavenPublication>("maven") {
             groupId = "org.makechtec.software"
             artifactId = "sql_support_testing"
-            version = project.version.toString()
+            version = "3.0.9"
 
             from(components["java"])
         }
